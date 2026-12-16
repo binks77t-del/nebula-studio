@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEBULA — Studio vidéo IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#090b12;--panel:#111522;--panel2:#171d2d;--line:#252c40;--muted:#8c95aa;--text:#f4f6fb;--purple:#8b6cff;--cyan:#49d9e8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#25204a 0,transparent 36%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+header{height:76px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;position:sticky;top:0;background:#090b12dd;backdrop-filter:blur(16px);z-index:5}
+.logo{font:700 22px 'Space Grotesk';letter-spacing:3px}.logo span{color:var(--purple)}.pill{border:1px solid var(--line);border-radius:30px;padding:9px 14px;color:#cbd1e0;font-size:12px}
+main{max-width:1220px;margin:48px auto;padding:0 24px}.eyebrow{color:#a995ff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700}
+h1{font:700 clamp(32px,5vw,54px) 'Space Grotesk';margin:12px 0 8px;letter-spacing:-2px}.sub{color:var(--muted);margin:0 0 34px;line-height:1.6}
+.layout{display:grid;grid-template-columns: minmax(0,1.05fr) minmax(340px,.95fr);gap:22px}
+.panel{background:linear-gradient(145deg,#151a2a,#101421);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 20px 70px #0003}
+.panel h2{font:600 17px 'Space Grotesk';margin:0 0 20px}.label{display:block;color:#c6ccda;font-size:12px;font-weight:700;margin:18px 0 9px}
+textarea,select,input{font:14px 'DM Sans';color:var(--text);background:#0b0f1a;border:1px solid #2a3248;border-radius:12px;width:100%;padding:13px;outline:none}
+textarea{min-height:142px;resize:vertical;line-height:1.55}textarea:focus,select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #8b6cff20}
+.hint{font-size:11px;color:var(--muted);margin-top:7px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+select{appearance:auto}.quality{display:flex;align-items:center;justify-content:space-between;background:#0b0f1a;border:1px solid #39305e;border-radius:12px;padding:12px 14px;margin-top:8px}.quality strong{color:#b9a9ff;font-size:13px}.quality small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.toggle{accent-color:var(--purple);width:17px;height:17px}
+button{border:0;cursor:pointer;font:700 14px 'DM Sans';border-radius:12px;padding:15px 18px;color:white;background:linear-gradient(100deg,#7657f6,#a16cff);width:100%;margin-top:22px;box-shadow:0 10px 28px #7958f344;transition:.2s}
+button:hover{transform:translateY(-1px);filter:brightness(1.1)}button:disabled{opacity:.55;cursor:wait;transform:none}
+.preview{min-height:430px;display:flex;flex-direction:column}.screen{flex:1;min-height:310px;border:1px dashed #343c54;border-radius:15px;background:radial-gradient(ellipse at 50% 40%,#282044 0,transparent 55%),#0a0e18;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.screen video{width:100%;height:100%;object-fit:contain;background:#05070c}.placeholder{text-align:center;padding:30px;color:var(--muted)}.orb{width:58px;height:58px;border-radius:18px;margin:0 auto 15px;background:linear-gradient(135deg,#7958f6,#40d5e6);display:grid;place-items:center;font-size:25px;box-shadow:0 0 45px #7958f655}
+.status{font-size:12px;color:#b9a9ff;margin-top:14px;min-height:18px}.download{display:none;margin-top:12px;text-align:center;color:#c9bdff;text-decoration:none;font-size:13px}
+.foot{color:#6e7890;font-size:11px;line-height:1.6;margin:22px 2px}.tag{display:inline-block;color:#a6f1dc;background:#14332e;border:1px solid #24574e;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:700}
+@media(max-width:850px){main{margin:32px auto}.layout{grid-template-columns:1fr}.preview{min-height:380px}header{padding:0 20px}}
+@media(max-width:480px){main{padding:0 14px}.panel{padding:18px}.grid2{gap:9px}.pill{font-size:10px}}
+</style></head>
+<body>
+<header><div class="logo">NEBULA<span>.</span></div><div class="pill">STUDIO CRÉATIF IA&nbsp; · &nbsp;BÊTA</div></header>
+<main>
+<div class="eyebrow">AI VIDEO GENERATOR</div><h1>Donne vie à tes idées.</h1><p class="sub">Transforme une simple description en vidéo cinématique haute définition.</p>
+<div class="layout">
+<section class="panel">
+<h2>Créer une vidéo</h2>
+<label class="label" for="prompt">Décris ta vidéo</label>
+<textarea id="prompt" maxlength="2500" placeholder="Ex. : Une voiture sportive noire roule de nuit dans les rues de Tokyo sous la pluie, reflets néon, travelling cinématique, réalisme extrême..."></textarea>
+<div class="hint">Décris le sujet, l'action, le décor, la lumière et le mouvement de caméra.</div>
+<div class="grid2">
+<div><label class="label" for="ratio">Format vidéo</label><select id="ratio"><option>16:9</option><option>9:16</option><option>1:1</option><option>4:3</option><option>3:4</option><option>21:9</option></select></div>
+<div><label class="label" for="duration">Durée</label><select id="duration"><option value="5">5 secondes</option><option value="10">10 secondes</option><option value="15">15 secondes</option><option value="20">20 secondes</option><option value="30">30 secondes</option></select></div>
+</div>
+<label class="label" for="resolution">Résolution</label><select id="resolution"><option value="4k">4K natif — Ultra HD</option><option value="1080p">1080p — Full HD</option><option value="720p">720p — Rapide</option></select>
+<div class="quality"><div><strong>Rendu cinématique</strong><small>Modèle Kling 4.0 · rendu natif selon disponibilité</small></div><span class="tag">4K READY</span></div>
+<button id="generate">✦ &nbsp;Générer ma vidéo</button>
+<p class="foot">La génération utilise un service IA externe payant. Le coût dépend de la durée et de la résolution choisies. La clé API reste sur le serveur et n'est jamais affichée dans le navigateur.</p>
+</section>
+<section class="panel preview">
+<h2>Aperçu du résultat</h2>
+<div class="screen" id="screen"><div class="placeholder"><div class="orb">✦</div><b>Ton prochain chef-d'œuvre</b><p>Ta vidéo apparaîtra ici après génération.</p></div></div>
+<div class="status" id="status">En attente de ton prompt…</div>
+<a class="download" id="download" target="_blank" rel="noopener">↓ &nbsp;Télécharger la vidéo MP4</a>
+</section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$('generate').addEventListener('click',async()=>{
+ const prompt=$('prompt').value.trim(); if(!prompt){$('status').textContent='Ajoute une description pour commencer.';$('prompt').focus();return}
+ const btn=$('generate'),status=$('status'),screen=$('screen'),download=$('download');
+ btn.disabled=true;btn.textContent='Génération en cours…';download.style.display='none';
+ screen.innerHTML='<div class="placeholder"><div class="orb">✦</div><b>Création de ta vidéo…</b><p>Le rendu peut prendre quelques minutes.</p></div>';
+ status.textContent='Envoi au moteur IA…';
+ try{
+  const res=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,aspect_ratio:$('ratio').value,duration:Number($('duration').value),resolution:$('resolution').value})});
+  const data=await res.json(); if(!res.ok)throw new Error(data.error||'Erreur de génération');
+  if(!data.videoUrl)throw new Error('Le moteur n’a pas retourné de vidéo.');
+  screen.innerHTML='';const video=document.createElement('video');video.src=data.videoUrl;video.controls=true;video.playsInline=true;screen.appendChild(video);
+  download.href=data.videoUrl;download.style.display='block';status.textContent='✓ Vidéo générée avec succès.';
+ }catch(e){screen.innerHTML='<div class="placeholder"><div class="orb">!</div><b>Génération impossible</b><p>'+String(e.message).replace(/[<>]/g,'')+'</p></div>';status.textContent='Vérifie la configuration du moteur IA.'}
+ finally{btn.disabled=false;btn.innerHTML='✦ &nbsp;Générer ma vidéo'}
+});
+</script></body></html>
